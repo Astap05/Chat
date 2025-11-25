@@ -1,0 +1,115 @@
+@import url("https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+:root {
+  --body-bg-0: #121212;
+  --body-bg-1: #1f1f1f;
+  --body-bg-2: #2f2f2f;
+
+  --neutral-bg: #2f2f35;
+  --neutral-fg: #ffffff;
+
+  --primary-bg: #2f2f46;
+  --primary-fg: #ffffff;
+
+  --contrast-bg: #ffffff;
+  --contrast-fg: #121212;
+
+  --success-bg: #2f3f2f;
+  --success-fg: #eaffea;
+
+  --error-bg: #462f2f;
+  --error-fg: #ffffff;
+
+  --warn-bg: #463f2f;
+  --warn-fg: #ffffff;
+}
+
+html,
+body,
+h1,
+h2,
+h3,
+h4,
+h5 {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--body-bg-0);
+  color: var(--neutral-fg);
+  font-size: 11pt;
+
+  font-family: "Ubuntu", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.neutral-color {
+  background-color: var(--neutral-bg);
+  color: var(--neutral-fg);
+}
+.primary-color {
+  background-color: var(--primary-bg);
+  color: var(--primary-fg);
+}
+.contrast-color {
+  background-color: var(--contrast-bg);
+  color: var(--contrast-fg);
+  font-weight: 600;
+}
+.error-color {
+  background-color: var(--error-bg);
+  color: var(--error-fg);
+}
+.warn-color {
+  background-color: var(--warn-bg);
+  color: var(--warn-fg);
+}
+.success-color {
+  background-color: var(--success-bg);
+  color: var(--success-fg);
+}
+
+.xs-size {
+  height: 27px;
+  max-height: 27px;
+  font-size: 80%;
+  padding: 0 11px;
+}
+.sm-size {
+  height: 30px;
+  max-height: 30px;
+  font-size: 90%;
+  padding: 0 12px;
+}
+.md-size {
+  height: 34px;
+  max-height: 34px;
+  font-size: inherit;
+  padding: 0 12px;
+}
+.lg-size {
+  height: 38px;
+  max-height: 38px;
+  font-size: 103%;
+  padding: 0 13px;
+}
+.xl-size {
+  height: 42px;
+  max-height: 42px;
+  font-size: 107%;
+  padding: 0 15px;
+}
+
+* {
+  box-sizing: border-box
+}
+
+code {
+  font-family: "Ubuntu Mono", monospace;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 12pt;
+}

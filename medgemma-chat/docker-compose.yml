@@ -1,0 +1,57 @@
+version: '3.8'
+services:
+  gateway:
+    build: ./services/gateway
+    environment:
+      - STORAGE_SERVICE_ADDR=http://storage:6969
+      - MEDGEMMA_SERVICE_ADDR=http://medgemma:6970
+      - CLIENT_ADDR=http://frontend:3000
+      - HOST=0.0.0.0
+      - PORT=8000
+    ports:
+      - "8000:8000"
+    depends_on:
+      - storage
+      - medgemma
+
+  medgemma:
+    build: ./services/medgemma
+    environment:
+      - WORKERS_COUNT=1
+      - USE_CPU=true
+      - HUGGING_FACE_TOKEN=${HUGGING_FACE_TOKEN}
+      - HOST=0.0.0.0
+      - PORT=6970
+      - TRANSFORMERS_CACHE=/usr/local/app/cache
+      - HF_HOME=/usr/local/app/cache
+      - HUGGINGFACE_HUB_CACHE=/usr/local/app/cache
+    ports:
+      - "6970:6970"
+    volumes:
+      - medgemma_cache:/usr/local/app/cache
+
+  storage:
+    build: ./services/storage
+    environment:
+      - HISTORY_STORAGE_DIR=/usr/local/app/storage/history
+      - ASSETS_STORAGE_DIR=/usr/local/app/storage/assets
+      - CONTEXT_LENGTH=20
+      - HOST=0.0.0.0
+      - PORT=6969
+    ports:
+      - "6969:6969"
+    volumes:
+      - storage_data:/usr/local/app/storage
+
+  frontend:
+    build: ./front
+    environment:
+      - PUBLIC_API_BASE_URL=http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - gateway
+
+volumes:
+  storage_data:
+  medgemma_cache:
